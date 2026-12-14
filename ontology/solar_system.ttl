@@ -1,0 +1,31 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ss: <https://example.org/solar-system/> .
+
+ss:CelestialBody a rdfs:Class .
+
+ss:Moon a rdfs:Class ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:Planet a rdfs:Class ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:Star a rdfs:Class ;
+    rdfs:subClassOf ss:CelestialBody .
+
+ss:HAS_MOON a rdf:Property ;
+    rdfs:domain ss:Planet ;
+    rdfs:range ss:Moon .
+
+ss:NEXT_PLANET a rdf:Property ;
+    rdfs:domain ss:Planet ;
+    rdfs:range ss:Planet .
+
+ss:ORBITS a rdf:Property ;
+    rdfs:domain ss:CelestialBody ;
+    rdfs:range ss:CelestialBody .
+
+ss:ORBITS_SUN_INDIRECTLY a rdf:Property ;
+    rdfs:domain ss:Moon ;
+    rdfs:range ss:Star .
+

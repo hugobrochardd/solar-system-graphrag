@@ -1,0 +1,104 @@
+[
+  {
+    "question": "What is Jupiter?",
+    "cypher": "MATCH (p:Planet {name: 'Jupiter'}) RETURN p.name AS name, p.type AS type, p.order AS position, p.diameter_km AS diameter_km, 'explicit' AS knowledge_source",
+    "results": [
+      {
+        "name": "Jupiter",
+        "type": "Gas Giant",
+        "position": 5,
+        "diameter_km": 139820,
+        "knowledge_source": "explicit"
+      }
+    ],
+    "answer": "Jupiter is a gas giant and the fifth planet from the Sun. It has a mean diameter of approximately 139,820 km. This answer is based on explicit knowledge stored in the Knowledge Graph."
+  },
+  {
+    "question": "Does Europa orbit the Sun indirectly?",
+    "cypher": "MATCH (m:Moon {name: 'Europa'})-[r:ORBITS_SUN_INDIRECTLY]->(s:Star {name: 'Sun'}) RETURN m.name AS moon, s.name AS star, type(r) AS relationship, r.inferred AS inferred",
+    "results": [
+      {
+        "moon": "Europa",
+        "star": "Sun",
+        "relationship": "ORBITS_SUN_INDIRECTLY",
+        "inferred": true
+      }
+    ],
+    "answer": "Yes, Europa indirectly orbits the Sun. This answer is based on inferred knowledge, represented by the `ORBITS_SUN_INDIRECTLY` relationship in the Knowledge Graph, which is marked as `inferred: true`."
+  },
+  {
+    "question": "What is the orbital path from Titan to the Sun?",
+    "cypher": "MATCH path = (m:Moon {name: 'Titan'})-[:ORBITS]->(p:Planet)-[:ORBITS]->(s:Star {name: 'Sun'}) RETURN [n IN nodes(path) | n.name] AS orbital_path, length(path) AS hops, [r IN relationships(path) | {relationship: type(r), inferred: coalesce(r.inferred, false)}] AS relationships",
+    "results": [
+      {
+        "orbital_path": [
+          "Titan",
+          "Saturn",
+          "Sun"
+        ],
+        "hops": 2,
+        "relationships": [
+          {
+            "inferred": false,
+            "relationship": "ORBITS"
+          },
+          {
+            "inferred": false,
+            "relationship": "ORBITS"
+          }
+        ]
+      }
+    ],
+    "answer": "The orbital path is Titan \u2192 Saturn \u2192 Sun. Titan orbits Saturn, which in turn orbits the Sun. This path consists of two explicit `ORBITS` relationships stored in the Knowledge Graph. No inferred relationships were used."
+  },
+  {
+    "question": "Which moons of Jupiter are represented in the graph?",
+    "cypher": "MATCH (p:Planet {name: 'Jupiter'})-[r:HAS_MOON]->(m:Moon) RETURN m.name AS moon, p.name AS planet, coalesce(r.inferred, false) AS inferred ORDER BY moon",
+    "results": [
+      {
+        "moon": "Callisto",
+        "planet": "Jupiter",
+        "inferred": false
+      },
+      {
+        "moon": "Europa",
+        "planet": "Jupiter",
+        "inferred": false
+      },
+      {
+        "moon": "Ganymede",
+        "planet": "Jupiter",
+        "inferred": false
+      },
+      {
+        "moon": "Io",
+        "planet": "Jupiter",
+        "inferred": false
+      }
+    ],
+    "answer": "The Knowledge Graph represents four moons of Jupiter: Callisto, Europa, Ganymede, and Io. This answer is based on explicit `HAS_MOON` relationships. These four moons represent a selected subset, not an exhaustive list of Jupiter's moons."
+  },
+  {
+    "question": "Which planet is larger in diameter, Earth or Mars?",
+    "cypher": "MATCH (p:Planet) WHERE p.name IN ['Earth', 'Mars'] RETURN p.name AS planet, p.diameter_km AS diameter_km, 'explicit' AS knowledge_source ORDER BY diameter_km DESC",
+    "results": [
+      {
+        "planet": "Earth",
+        "diameter_km": 12742,
+        "knowledge_source": "explicit"
+      },
+      {
+        "planet": "Mars",
+        "diameter_km": 6779,
+        "knowledge_source": "explicit"
+      }
+    ],
+    "answer": "Earth is larger in diameter than Mars. Earth has a diameter of 12,742 km, compared to 6,779 km for Mars, making Earth's diameter approximately 1.88 times that of Mars. This answer is based on explicit knowledge stored in the Knowledge Graph."
+  },
+  {
+    "question": "Which moons orbit Pluto?",
+    "cypher": "MATCH (m:Moon)-[r:ORBITS]->(p:Planet {name: 'Pluto'}) RETURN m.name AS moon, p.name AS orbital_body, coalesce(r.inferred, false) AS inferred",
+    "results": [],
+    "answer": "The Knowledge Graph does not contain information about which moons orbit Pluto. No relevant explicit or inferred knowledge was retrieved, so I cannot answer this question using the available data."
+  }
+]
