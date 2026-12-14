@@ -23,7 +23,7 @@ Alternatively, `cypher/full_create_export.cypher` reconstructs the entire graph 
 21 domain entities, 39 original relationships; final graph: 29 nodes, 83 relationships including 12 inferred edges. Six manual tests are preserved in `tests/test_results.json`. The notebook has been sanitized and its outputs cleared. Evidence screenshots are provided in `evidence/`.
 
 ## Limitations
-Selected moons only; four ontology classes rather than the requested 2–3 to preserve a shared superclass. Manual LLM workflow; read routing is not a security boundary. The reconstructed scripts have not been executed against a fresh Aura instance. The original five-page source corpus was not preserved; retrospective references are listed in `data/source_references.md`. Exact diameter provenance remains unverified.
+Selected moons only; four ontology classes rather than the requested 2–3 to preserve a shared superclass. Manual LLM workflow; read routing is not a security boundary. The reconstructed scripts have not been executed against a fresh Aura instance. The original five-page source corpus was not preserved; retrospective references are listed in `data/source_references.md`. All eight approximate diameters have now been corroborated retrospectively (six exact matches and two rounding differences of 2–4 km); original provenance remains unknown. See the comparison in `data/source_references.md`.
 
 ## Deliverables
 - [Report (PDF)](report/report.pdf)
